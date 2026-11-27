@@ -1,0 +1,4 @@
+name: zmk-battery-bridge
+build:
+  cmake: firmware
+  kconfig: firmware/Kconfig

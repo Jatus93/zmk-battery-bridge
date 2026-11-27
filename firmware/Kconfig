@@ -1,0 +1,17 @@
+config ZMK_BATTERY_BRIDGE
+	bool "Report split peripheral battery levels over a USB CDC ACM port"
+	depends on USB_CDC_ACM && ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+	depends on UART_INTERRUPT_DRIVEN && UART_LINE_CTRL
+	select RING_BUFFER
+	help
+	  Writes "ZBB1 <slot>=<0-100|?> ..." lines on the CDC ACM instance
+	  selected by the devicetree chosen node zmk,battery-bridge-uart.
+
+if ZMK_BATTERY_BRIDGE
+
+config ZMK_BATTERY_BRIDGE_HEARTBEAT_SECONDS
+	int "Seconds between unsolicited battery report lines"
+	default 60
+	range 1 3600
+
+endif
