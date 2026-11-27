@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# zmk-battery-bridge: name the dongle's battery-bridge CDC ACM port (USB
+# interface 00 of 1d50:615e) /dev/zmk-battery-bridge, give the seat user
+# access, and start the user daemon when it appears.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="615e", ENV{ID_USB_INTERFACE_NUM}=="00", SYMLINK+="zmk-battery-bridge", TAG+="uaccess", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="zmk-battery-bridge.service"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=ZMK split keyboard battery bridge (uhid batteries for UPower)
+Documentation=https://github.com/Jatus93/zmk-battery-bridge
+
+[Service]
+Environment=PYTHONPATH=%h/.local/share/zmk-battery-bridge
+ExecStart=/usr/bin/python3 -m zmk_battery_bridge
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
