@@ -1,5 +1,8 @@
 # zmk-battery-bridge
 
+> **Notice:** this project was written with substantial help from an AI
+> assistant. See [AI disclosure](#ai-disclosure).
+
 Shows both halves of a ZMK split keyboard (dongle as central, on USB) as
 batteries in GNOME Settings → Power, via UPower.
 
@@ -9,6 +12,24 @@ batteries in GNOME Settings → Power, via UPower.
 - `host/`: a stdlib-only Python daemon (user service) that reads those lines
   and creates one uhid virtual HID battery per half. The kernel exposes them as
   `hid-zbb-<slot>-battery-2` power supplies; UPower and GNOME pick them up.
+
+## AI disclosure
+
+This project was designed and implemented with **Claude Code** (an AI coding
+assistant by Anthropic), working under my direction. The AI wrote most of the
+code, tests and documentation: the firmware module, the host daemon, the
+packaging and this README. I set the goals, made the design decisions,
+reviewed the changes and tested everything on my own hardware: a Lily58 with a
+ZMK dongle on Arch Linux and GNOME.
+
+What that means for you:
+
+- The code has unit tests and was checked on one hardware setup only. It has
+  not been audited, and it may contain mistakes a human author would not make.
+- The installer uses `pkexec` to add a udev rule, and the daemon creates
+  virtual input devices through `/dev/uhid`. Read `host/install.sh` and the
+  udev rule before running them.
+- It is provided as is, without warranty. Use it at your own risk.
 
 ## Requirements
 
@@ -122,3 +143,11 @@ Verified on hardware on 2026-11-27, with the `studio-rpc-usb-uart` snippet:
 
 The `ttyACMn` numbers depend on enumeration order, so the udev rule matches
 `ID_USB_INTERFACE_NUM=00`, not a device name.
+
+## License
+
+GPL-3.0-or-later: see [LICENSE](LICENSE). Each source file carries an
+`SPDX-License-Identifier` header. Building the firmware module into your ZMK
+firmware is fine: ZMK (MIT) and Zephyr (Apache-2.0) are both compatible with
+GPL-3.0. If you distribute a firmware image that includes it, you must offer its
+corresponding source, for example a public zmk-config that pins this module.
