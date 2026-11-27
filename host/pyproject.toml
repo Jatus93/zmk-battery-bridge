@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Dev/test settings only; the daemon runs from source with the system python3.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
