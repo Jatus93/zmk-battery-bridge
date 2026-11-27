@@ -1,7 +1,7 @@
 # ZMK split battery over USB → GNOME Power — design
 
 Date: 2026-11-27
-Status: draft, awaiting approval (builder check done)
+Status: approved 2026-11-27
 
 ## Intent
 
