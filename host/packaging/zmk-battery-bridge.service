@@ -8,6 +8,8 @@ Environment=PYTHONPATH=%h/.local/share/zmk-battery-bridge
 ExecStart=/usr/bin/python3 -m zmk_battery_bridge
 Restart=on-failure
 RestartSec=5
+# exit 2 = bad config or usage: restarting cannot fix it
+RestartPreventExitStatus=2
 
 [Install]
 WantedBy=default.target
